@@ -286,9 +286,89 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
   .meta{justify-content:center}
   .resume-actions{width:100%}
 }
+/* ================= ANIMATIONS ================= */
+/* hero entrance (staggered) */
+.hero-anim{opacity:0;animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0) * 110ms + 120ms)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.photo-wrap.hero-anim{animation-name:popIn;animation-duration:1.1s}
+@keyframes popIn{from{opacity:0;transform:scale(.88) rotate(-2deg)}to{opacity:1;transform:none}}
+
+/* shimmering name */
+.hero h1 .grad{background-image:linear-gradient(90deg,var(--blue),var(--cyan),#9b8cff,var(--cyan),var(--blue));background-size:250% auto;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:250% center}}
+
+/* waving hand */
+.wave{display:inline-block;transform-origin:70% 75%;animation:wave 2.6s ease-in-out 1.2s infinite}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%{transform:rotate(-8deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(10deg)}}
+
+/* floating chips + breathing photo glow */
+.chip-1{animation:bob 5s ease-in-out infinite}
+.chip-2{animation:bob 5.5s ease-in-out -2.4s infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.photo-wrap::before{animation:breathe 4s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.35;transform:scale(.98)}to{opacity:.75;transform:scale(1.03)}}
+
+/* particle network behind hero */
+#home{position:relative;isolation:isolate}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.55;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}
+
+/* section title underline grows in */
+.section-head h2::after{content:'';display:block;height:4px;width:0;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--cyan));margin-top:14px;transition:width .9s cubic-bezier(.2,.7,.2,1) .25s}
+.section-head.in h2::after{width:72px}
+
+/* reveal variants */
+.reveal{transition-property:opacity,transform}
+.skill-card.reveal,.project.reveal,.client.reveal{transform:translateY(34px) scale(.97)}
+.job.reveal{transform:translateX(-30px)}
+.skill-card.reveal.in,.project.reveal.in,.client.reveal.in,.job.reveal.in{transform:none}
+.reveal.done{transition:opacity .3s,transform .3s ease,border-color .25s,box-shadow .25s,background-color .35s}
+.project.reveal.done:hover,.skill-card.reveal.done:hover{transform:translateY(-6px)}
+
+/* tags pop in one by one */
+.skill-card .tag,.project .tag{opacity:0;transform:scale(.8) translateY(6px)}
+.skill-card.in .tag,.project.in .tag{animation:pop .45s cubic-bezier(.3,1.5,.5,1) forwards;animation-delay:calc(var(--i,0) * 45ms + 250ms)}
+@keyframes pop{to{opacity:1;transform:none}}
+.tag:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)!important}
+
+/* icon wiggle on card hover */
+.skill-card:hover .skill-icon,.project:hover .p-icon{animation:wiggle .6s ease}
+@keyframes wiggle{25%{transform:rotate(-10deg) scale(1.08)}50%{transform:rotate(8deg) scale(1.08)}75%{transform:rotate(-4deg)}}
+
+/* cursor spotlight + tilt (desktop) */
+.skill-card,.client{position:relative;overflow:hidden}
+.skill-card::after,.project::after,.client::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(27,150,255,.14),transparent 60%)}
+.skill-card:hover::after,.project:hover::after,.client:hover::after{opacity:1}
+.tilt{transform-style:preserve-3d;will-change:transform}
+
+/* button shine + download arrow bounce */
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary::after{content:'';position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .7s ease}
+.btn-primary:hover::after{left:130%}
+.resume-actions .btn-primary svg{animation:dl 1.6s ease-in-out infinite}
+@keyframes dl{0%,60%,100%{transform:none}30%{transform:translateY(3px)}}
+.doc-icon{animation:bob 4s ease-in-out infinite}
+.resume-band::after{animation:breathe 5s ease-in-out infinite alternate}
+
+/* timeline draws while scrolling + pulsing current job */
+.timeline::before{transform-origin:top;transform:scaleY(var(--tl,1));transition:transform .15s linear}
+.job.current::before{animation:ring 2s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(27,150,255,.55)}100%{box-shadow:0 0 0 12px rgba(27,150,255,0)}}
+
+/* stats lift + social icons pop */
+.stat{transition:transform .3s,border-color .3s}
+.stat:hover{transform:translateY(-4px);border-color:rgba(27,150,255,.55)}
+.stat b{font-variant-numeric:tabular-nums}
+.icon-link:hover svg{animation:wiggle .5s ease}
+
+/* animated theme switch (circular reveal) */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none;transition:none}
+  .reveal,.skill-card.reveal,.project.reveal,.client.reveal,.job.reveal{opacity:1;transform:none;transition:none}
+  .hero-anim,.skill-card .tag,.project .tag{opacity:1;transform:none}
+  .section-head h2::after{width:72px;transition:none}
+  #heroCanvas{display:none}
   *{animation:none!important}
 }
 </style>
@@ -323,22 +403,23 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 
 <!-- HERO -->
 <section id="home">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
   <div class="container">
     <div class="hero">
       <div>
-        <div class="status"><span class="dot"></span>Open to new Salesforce opportunities</div>
-        <h1>Hi, I'm <span class="grad">Banti Shrivastav</span></h1>
-        <p class="role">Salesforce Developer · 4+ Years Experience</p>
-        <p class="typed" id="typed"></p>
-        <p class="tagline">I build Salesforce solutions that save people time: Apex, Lightning Web Components, Flows and API integrations. Right now I'm building with <strong style="color:var(--text)">Salesforce AI (Agentforce)</strong>, including a bot that creates Salesforce records from a voice note.</p>
-        <div class="hero-actions">
+        <div class="status hero-anim" style="--d:0"><span class="dot"></span>Open to new Salesforce opportunities</div>
+        <h1 class="hero-anim" style="--d:1">Hi <span class="wave" aria-hidden="true">👋</span> I'm <span class="grad">Banti Shrivastav</span></h1>
+        <p class="role hero-anim" style="--d:2">Salesforce Developer · 4+ Years Experience</p>
+        <p class="typed hero-anim" style="--d:3" id="typed"></p>
+        <p class="tagline hero-anim" style="--d:4">I build Salesforce solutions that save people time: Apex, Lightning Web Components, Flows and API integrations. Right now I'm building with <strong style="color:var(--text)">Salesforce AI (Agentforce)</strong>, including a bot that creates Salesforce records from a voice note.</p>
+        <div class="hero-actions hero-anim" style="--d:5">
           <a href="#projects" class="btn btn-primary">
             View My Projects
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a href="#contact" class="btn btn-ghost">Get in Touch</a>
         </div>
-        <div class="hero-social">
+        <div class="hero-social hero-anim" style="--d:6">
           <a class="icon-link" href="https://www.linkedin.com/in/banti-shrivastav-518318192" target="_blank" rel="noopener" aria-label="LinkedIn">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
           </a>
@@ -353,7 +434,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
           </a>
         </div>
       </div>
-      <div class="photo-wrap">
+      <div class="photo-wrap hero-anim" style="--d:2">
         <img class="photo" src="assets/profile.jpeg" alt="Portrait of Banti Shrivastav" width="960" height="1280">
         <div class="float-chip chip-1"><span class="k">3×</span> Salesforce Certified</div>
         <div class="float-chip chip-2"><span class="dot"></span> Learning Agentforce</div>
@@ -668,10 +749,23 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 
   // theme toggle (remembers the visitor's choice)
   var root=document.documentElement,themeBtn=document.getElementById('themeBtn');
-  themeBtn.addEventListener('click',function(){
-    var next=root.getAttribute('data-theme')==='light'?'dark':'light';
+  var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function applyTheme(next){
     root.setAttribute('data-theme',next);
     try{localStorage.setItem('theme',next);}catch(e){}
+    if(window.__refreshParticles)window.__refreshParticles();
+  }
+  themeBtn.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='light'?'dark':'light';
+    if(!document.startViewTransition||reduceMotion){applyTheme(next);return;}
+    // circular reveal that grows out of the switch
+    var r=themeBtn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+    var end=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    var t=document.startViewTransition(function(){applyTheme(next);});
+    t.ready.then(function(){
+      root.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+end+'px at '+x+'px '+y+'px)']},
+        {duration:600,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'});
+    }).catch(function(){});
   });
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
   toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
@@ -687,11 +781,110 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
   if('IntersectionObserver' in window){
     var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id='#'+e.target.id;navAs.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')===id);});}});},{rootMargin:'-45% 0px -50% 0px'});
     secs.forEach(function(s){if(s)so.observe(s);});
-    var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});},{threshold:.12});
+    var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){revealEl(e.target);ro.unobserve(e.target);}});},{threshold:.12});
     document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el);});
   } else {
-    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+    document.querySelectorAll('.reveal').forEach(revealEl);
   }
+
+  function revealEl(el){
+    el.classList.add('in');
+    if(el.classList.contains('stats'))countUp(el);
+    // once the entrance is over, switch to quick hover transitions
+    setTimeout(function(){el.style.transitionDelay='';el.classList.add('done');},1100);
+  }
+
+  // stagger cards inside each grid, and tags inside each card
+  ['.skills-grid','.projects','.client-grid','.timeline','.creds'].forEach(function(sel){
+    document.querySelectorAll(sel).forEach(function(g){
+      [].slice.call(g.children).forEach(function(c,i){if(c.classList.contains('reveal'))c.style.transitionDelay=(i%3)*110+'ms';});
+    });
+  });
+  document.querySelectorAll('.skill-card,.project').forEach(function(card){
+    card.querySelectorAll('.tag').forEach(function(t,i){t.style.setProperty('--i',i);});
+  });
+
+  // count-up numbers in the stats row
+  var stats=[].slice.call(document.querySelectorAll('.stat b')).map(function(b){
+    var m=b.textContent.trim().match(/^([\d.]+)(.*)$/);
+    if(!m)return null;
+    var o={el:b,to:parseFloat(m[1]),dec:(m[1].split('.')[1]||'').length,suf:m[2]};
+    if(!reduceMotion&&'IntersectionObserver' in window)b.textContent=(0).toFixed(o.dec)+o.suf;
+    return o;
+  }).filter(Boolean);
+  function countUp(){
+    if(reduceMotion||!stats)return;
+    var start=performance.now(),dur=1600;
+    (function step(now){
+      var p=Math.min(1,(now-start)/dur),e=1-Math.pow(1-p,3);
+      stats.forEach(function(s){s.el.textContent=(s.to*e).toFixed(s.dec)+s.suf;});
+      if(p<1)requestAnimationFrame(step);
+    })(start);
+  }
+
+  // timeline line draws itself as you scroll
+  var tl=document.querySelector('.timeline');
+  function drawTimeline(){
+    if(!tl||reduceMotion)return;
+    var r=tl.getBoundingClientRect(),p=(innerHeight*0.75-r.top)/r.height;
+    tl.style.setProperty('--tl',Math.max(0,Math.min(1,p)).toFixed(3));
+  }
+  window.addEventListener('scroll',drawTimeline,{passive:true});drawTimeline();
+
+  // 3D tilt + cursor spotlight on cards (mouse only)
+  if(!reduceMotion&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    document.querySelectorAll('.project,.skill-card,.client').forEach(function(card){
+      var strength=card.classList.contains('client')?3:6;
+      card.addEventListener('mousemove',function(e){
+        var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+        card.style.setProperty('--mx',(x*100)+'%');card.style.setProperty('--my',(y*100)+'%');
+        if(!card.classList.contains('done'))return;
+        card.classList.add('tilt');
+        card.style.transform='perspective(900px) rotateX('+((.5-y)*strength)+'deg) rotateY('+((x-.5)*strength)+'deg) translateY(-6px)';
+      });
+      card.addEventListener('mouseleave',function(){card.style.transform='';card.classList.remove('tilt');});
+    });
+  }
+
+  // particle network behind the hero
+  (function(){
+    var cv=document.getElementById('heroCanvas');
+    if(!cv||reduceMotion||!cv.getContext)return;
+    var ctx=cv.getContext('2d'),pts=[],W=0,H=0,dpr=Math.min(2,window.devicePixelRatio||1),running=true,color='#1b96ff',mouse={x:-9999,y:-9999},LINK=130;
+    window.__refreshParticles=function(){color=getComputedStyle(root).getPropertyValue('--blue').trim()||'#1b96ff';};
+    window.__refreshParticles();
+    function size(){
+      W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+      var n=Math.round(Math.max(18,Math.min(70,W*H/20000)));pts=[];
+      for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*1.6+.7});
+    }
+    function frame(){
+      if(!running)return;
+      ctx.clearRect(0,0,W,H);ctx.fillStyle=color;ctx.strokeStyle=color;ctx.lineWidth=1;
+      for(var i=0;i<pts.length;i++){
+        var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+        if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+        ctx.globalAlpha=.8;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.2832);ctx.fill();
+        for(var j=i+1;j<pts.length;j++){
+          var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;
+          if(d<LINK*LINK){ctx.globalAlpha=(1-Math.sqrt(d)/LINK)*.35;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}
+        }
+        var mx=p.x-mouse.x,my=p.y-mouse.y,md=mx*mx+my*my;
+        if(md<170*170){ctx.globalAlpha=(1-Math.sqrt(md)/170)*.6;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke();}
+      }
+      requestAnimationFrame(frame);
+    }
+    var home=document.getElementById('home');
+    home.addEventListener('mousemove',function(e){var r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
+    home.addEventListener('mouseleave',function(){mouse.x=mouse.y=-9999;});
+    var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(size,150);});
+    size();
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){var vis=es[0].isIntersecting;if(vis&&!running){running=true;requestAnimationFrame(frame);}running=vis;}).observe(home);
+    }
+    document.addEventListener('visibilitychange',function(){if(document.hidden)running=false;else if(!running){running=true;requestAnimationFrame(frame);}});
+    requestAnimationFrame(frame);
+  })();
 
   // typing effect
   var words=['Apex · LWC · Flows','REST API Integrations','Building with Agentforce','Turning voice notes into records'];
