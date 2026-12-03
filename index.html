@@ -159,7 +159,7 @@ nav.scrolled{background:var(--nav-bg);backdrop-filter:blur(12px);-webkit-backdro
 .tag.hl{border-color:rgba(27,150,255,.5);color:var(--cyan)}
 
 /* projects */
-.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .project{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s;position:relative;overflow:hidden}
 .project::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--cyan));opacity:0;transition:opacity .25s}
 .project:hover{transform:translateY(-6px);border-color:rgba(27,150,255,.55);box-shadow:0 18px 40px rgba(1,118,211,.18)}
@@ -469,7 +469,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
       <div class="reveal">
         <p>I'm a <strong>Salesforce Developer with 4+ years of experience</strong>, currently working at <strong>Techwize Infotech Mangalam Pvt. Ltd.</strong> in Ahmedabad. I write Apex, Lightning Web Components and Flows, and I connect Salesforce to other systems through REST and SOAP APIs.</p>
         <p>My client work includes a lead and case management platform for a large real-estate group, multilingual Experience Cloud portals, approval processes with many steps, data migrations, OmniStudio, and <strong>Salesforce Managed Packages</strong> that install across many orgs. I've also worked on <strong>Amazon Connect + Salesforce CTI</strong> integration.</p>
-        <p>Outside client work I build my own tools. One is a Telegram bot that turns a voice note into a Salesforce record. Another publishes my LinkedIn posts straight from a Salesforce object. I'm now going deep on <strong>Salesforce AI and Agentforce</strong> to build agents that do real work inside the CRM.</p>
+        <p>Outside client work I build my own tools. One is a Telegram bot that turns a voice note into a Salesforce record. Another publishes my LinkedIn posts straight from a Salesforce object. I also built a <strong>Voice CRM Agent</strong>: you call a phone number and an <strong>Agentforce</strong> agent creates, finds and updates records, then answers by voice.</p>
       </div>
       <div class="info-card reveal">
         <div class="info-row"><span>Current role</span><b>Salesforce Developer</b></div>
@@ -531,10 +531,27 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
     <div class="section-head reveal">
       <p class="eyebrow">// Projects</p>
       <h2>Things I've built</h2>
-      <p class="lead">Side projects where I connect Salesforce to messaging, AI and social platforms, plus a mobile and web app built for a real shop.</p>
+      <p class="lead">Side projects where I connect Salesforce to AI agents, phone calls, messaging and social platforms, plus a mobile and web app built for a real shop.</p>
     </div>
 
     <div class="projects">
+      <article class="project reveal">
+        <div class="p-top">
+          <div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></div>
+          <span class="p-label">Agentforce × Voice</span>
+        </div>
+        <h3>Voice CRM Agent: Talk to Salesforce over a Phone Call</h3>
+        <p>Call a phone number, speak normally, and an Agentforce agent creates, finds and updates Leads, Contacts, Accounts and Opportunities, then answers you by voice.</p>
+        <ol class="flow">
+          <li>Call the number and say: <em>"Create a lead Ramesh Patel from Jangir Hardware"</em></li>
+          <li>Twilio turns the speech into text and sends it to an Apex REST endpoint on a Salesforce Site</li>
+          <li>The Agentforce Agent API passes it to the Voice CRM Agent, which runs custom Apex actions: Create, Find and Update Record</li>
+          <li>The agent's reply is spoken back on the call, and the call is saved in a Voice Call log</li>
+        </ol>
+        <div class="next"><b>Built in:</b> only approved callers, verified Twilio requests, confirmation before updates, and object, field and record access checks.</div>
+        <div class="tags"><span class="tag hl">Agentforce</span><span class="tag">Agent Script</span><span class="tag hl">Apex</span><span class="tag">Agent API</span><span class="tag hl">Twilio</span><span class="tag">REST API</span></div>
+      </article>
+
       <article class="project reveal">
         <div class="p-top">
           <div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v5"/></svg></div>
@@ -548,7 +565,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
           <li>Apex creates the record through the Salesforce REST API</li>
           <li>The bot replies on Telegram with the new record ID</li>
         </ol>
-        <div class="next"><b>Next:</b> a phone-call version. You call a number, a Salesforce AI agent answers and handles the records.</div>
+        <div class="next"><b>Now built:</b> a phone-call version, the Voice CRM Agent. You call a number and an Agentforce agent handles the records.</div>
         <div class="tags"><span class="tag hl">Apex</span><span class="tag">REST API</span><span class="tag">Telegram Bot API</span><span class="tag hl">Groq AI</span></div>
       </article>
 
