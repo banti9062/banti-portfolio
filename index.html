@@ -180,6 +180,7 @@ nav.scrolled{background:var(--nav-bg);backdrop-filter:blur(12px);-webkit-backdro
 .sub-head{margin:64px 0 20px;font-size:20px;font-weight:700}
 .client-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .client{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.client.wide{grid-column:1/-1}
 .client h4{font-size:16px;margin-bottom:6px}
 .client p{color:var(--muted);font-size:14.5px;margin-bottom:12px}
 .client .tags .tag{font-size:12px;padding:4px 9px}
@@ -605,6 +606,11 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 
     <h3 class="sub-head reveal">Client project highlights</h3>
     <div class="client-grid">
+      <div class="client wide reveal">
+        <h4>Multi-Org Bulk Job Monitor (Current Company)</h4>
+        <p>Our team ran data loads into several Salesforce orgs, and the only way to check whether a load had worked was to log in to each org and look. Failed records were easy to miss until they caused a problem. I built a central monitoring org that collects every Bulk API 2.0 ingest job from all connected orgs automatically. It shows how many records went through, how many failed and how long each job took. Now the team sees the health of every data load in one place and can act on a failure the same day, instead of finding it later. I designed it to run without anyone watching it: it refreshes every 15 minutes during working hours and never starts a new run while one is still going. Adding a new org is a configuration step, not a code change.</p>
+        <div class="tags"><span class="tag">Apex</span><span class="tag">Bulk API 2.0</span><span class="tag">REST Callouts</span><span class="tag">Named Credentials</span><span class="tag">Batch / Queueable / Schedulable</span><span class="tag">Custom Metadata</span></div>
+      </div>
       <div class="client reveal">
         <h4>Real Estate &amp; Leasing CRM (MAF)</h4>
         <p>Lead, case and broker management for a large real-estate group, with external integrations, Apex-based sharing and over 85% test coverage.</p>
