@@ -50,7 +50,7 @@ Portfolio: <a href="https://banti9062.github.io/banti-portfolio/">banti9062.gith
 <h2>Technical Skills</h2>
 <table class="skills">
 <tr><td>Salesforce Development</td><td>Apex (Classes, Triggers, Batch &amp; Scheduled), LWC, Aura, Visualforce, SOQL/SOSL, Managed Packages</td></tr>
-<tr><td>Automation &amp; Integration</td><td>Salesforce Flows, Approval Process, REST/SOAP APIs, Platform Events, OAuth 2.0, Amazon Connect CTI</td></tr>
+<tr><td>Automation &amp; Integration</td><td>Salesforce Flows, Approval Process, REST/SOAP APIs, Platform Events, Webhooks, Named Credentials, OAuth 2.0, Amazon Connect CTI</td></tr>
 <tr><td>Clouds &amp; AI</td><td>Agentforce, Einstein / Prompt Builder, OmniStudio (DataRaptor, OmniScript, DocGen), Experience Cloud, Sales &amp; Service Cloud, Revenue Cloud (basics)</td></tr>
 <tr><td>Admin &amp; Configuration</td><td>Custom Objects, Validation Rules, Profiles, Permission Sets, Sharing Model, Custom Metadata &amp; Labels</td></tr>
 <tr><td>Web &amp; Mobile</td><td>JavaScript, React JS, Flutter, HTML5, CSS3, JSON, XML, SLDS</td></tr>
@@ -59,7 +59,7 @@ Portfolio: <a href="https://banti9062.github.io/banti-portfolio/">banti9062.gith
 
 <h2>Professional Experience</h2>
 <div class="job">
-<div class="job-head"><span><b>Salesforce Developer</b> · <span class="co">Techwize Infotech Mangalam Pvt. Ltd., Ahmedabad</span></span><span class="dates">Apr 2026 – Present</span></div>
+<div class="job-head"><span><b>Salesforce Developer</b> · <span class="co">Techwize Infotech, Ahmedabad</span></span><span class="dates">Apr 2026 – Present</span></div>
 <ul>
 <li>Built voice-based Salesforce automation so users can create, update and manage records by voice.</li>
 <li>Develop and maintain Salesforce Managed Packages: Apex and LWC that are namespace-aware, package-safe and driven by metadata, so they work across many subscriber orgs.</li>
@@ -90,6 +90,10 @@ Portfolio: <a href="https://banti9062.github.io/banti-portfolio/">banti9062.gith
 <div class="proj">
 <b>Voice CRM Agent: Salesforce over a Phone Call</b> <i>(Agentforce, Agent Script, Apex, Agent API, Twilio, REST API)</i>
 <p>Call a phone number and speak normally: an Agentforce employee agent creates, finds and updates Leads, Contacts, Accounts and Opportunities through custom Apex actions, and the reply is spoken back on the call. Twilio sends the caller's speech to an Apex REST endpoint on a Salesforce Site, which talks to the agent through the Agentforce Agent API. Only approved callers are allowed, every Twilio request is verified, updates need the caller's confirmation, object/field/record access is enforced and every call is logged.</p>
+</div>
+<div class="proj">
+<b>Razorpay Payment Links for Salesforce</b> <i>(Apex, LWC, Razorpay API, Webhooks, Platform Events, Named Credentials, Batch Apex)</i>
+<p>Sales users send a Razorpay payment link from an Opportunity with one click (LWC quick action); Apex calls the Razorpay API through a Named Credential. When the customer pays, a signed Razorpay webhook reaches an Apex REST endpoint on a Salesforce Site, which verifies the HMAC-SHA256 signature and publishes a Platform Event; a trigger then marks the link Paid, updates the Opportunity (Amount Received, Closed Won) and logs a Task. A nightly batch re-checks active links in case a webhook is missed. No secrets in code, least-privilege guest user, 30 Apex tests at 95% coverage.</p>
 </div>
 <div class="proj">
 <b>Telegram Voice-Command Bot for Salesforce</b> <i>(Apex, REST API, Telegram Bot API, Groq AI)</i>

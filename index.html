@@ -470,7 +470,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
       <div class="reveal">
         <p>I'm a <strong>Salesforce Developer with 4+ years of experience</strong>, currently working at <strong>Techwize Infotech</strong> in Ahmedabad. I write Apex, Lightning Web Components and Flows, and I connect Salesforce to other systems through REST and SOAP APIs.</p>
         <p>My client work includes a lead and case management platform for a large real-estate group, multilingual Experience Cloud portals, approval processes with many steps, data migrations, OmniStudio, and <strong>Salesforce Managed Packages</strong> that install across many orgs. I've also worked on <strong>Amazon Connect + Salesforce CTI</strong> integration.</p>
-        <p>Outside client work I build my own tools. One is a Telegram bot that turns a voice note into a Salesforce record. Another publishes my LinkedIn posts straight from a Salesforce object. I also built a <strong>Voice CRM Agent</strong>: you call a phone number and an <strong>Agentforce</strong> agent creates, finds and updates records, then answers by voice.</p>
+        <p>Outside client work I build my own tools. One is a Telegram bot that turns a voice note into a Salesforce record. Another publishes my LinkedIn posts straight from a Salesforce object. I also built a <strong>Voice CRM Agent</strong>: you call a phone number and an <strong>Agentforce</strong> agent creates, finds and updates records, then answers by voice. Most recently I built a <strong>Razorpay payment-link integration</strong> where a paid link updates the Opportunity by itself through signed webhooks and Platform Events.</p>
       </div>
       <div class="info-card reveal">
         <div class="info-row"><span>Current role</span><b>Salesforce Developer</b></div>
@@ -532,7 +532,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
     <div class="section-head reveal">
       <p class="eyebrow">// Projects</p>
       <h2>Things I've built</h2>
-      <p class="lead">Side projects where I connect Salesforce to AI agents, phone calls, messaging and social platforms, plus a mobile and web app built for a real shop.</p>
+      <p class="lead">Side projects where I connect Salesforce to AI agents, phone calls, payments, messaging and social platforms, plus a mobile and web app built for a real shop.</p>
     </div>
 
     <div class="projects">
@@ -551,6 +551,23 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
         </ol>
         <div class="next"><b>Built in:</b> only approved callers, verified Twilio requests, confirmation before updates, and object, field and record access checks.</div>
         <div class="tags"><span class="tag hl">Agentforce</span><span class="tag">Agent Script</span><span class="tag hl">Apex</span><span class="tag">Agent API</span><span class="tag hl">Twilio</span><span class="tag">REST API</span></div>
+      </article>
+
+      <article class="project reveal">
+        <div class="p-top">
+          <div class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
+          <span class="p-label">Payments × Salesforce</span>
+        </div>
+        <h3>Razorpay Payment Links from Salesforce</h3>
+        <p>Send a Razorpay payment link to a customer straight from an Opportunity. When the customer pays, Salesforce updates itself: no checking the Razorpay dashboard by hand.</p>
+        <ol class="flow">
+          <li>Click <em>Send Payment Link</em> on an Opportunity; an LWC fills in the amount and the primary contact</li>
+          <li>Apex calls the Razorpay API through a Named Credential, and Razorpay sends the link by SMS and email</li>
+          <li>When the customer pays, a Razorpay webhook hits an Apex REST endpoint on a Salesforce Site, which checks the HMAC-SHA256 signature and publishes a Platform Event</li>
+          <li>A trigger marks the link Paid, updates the Opportunity (Amount Received, Closed Won) and logs a Task; a nightly batch job catches any missed webhook</li>
+        </ol>
+        <div class="next"><b>Built in:</b> no secrets in code (External Credential + protected Custom Metadata), signed webhooks only, duplicate events ignored, a least-privilege site guest user, and 30 Apex tests at 95% coverage.</div>
+        <div class="tags"><span class="tag hl">Apex</span><span class="tag hl">LWC</span><span class="tag">Razorpay API</span><span class="tag">Webhooks</span><span class="tag hl">Platform Events</span><span class="tag">Named Credentials</span><span class="tag">Batch Apex</span></div>
       </article>
 
       <article class="project reveal">
